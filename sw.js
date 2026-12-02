@@ -1,4 +1,4 @@
-const CACHE_NAME = "stox-v4.4.0";
+const CACHE_NAME = "stox-v4.5.0";
 const STATIC_ASSETS = [
   // Page
   "./",
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   "./css/style.css",
   "./js/main.js",
   "./js/auth.js",
+  "./js/push.js",
   "./js/pdf.js",
   "./js/jspdf.umd.min.js",
   "./js/jspdf.plugin.autotable.min.js",
@@ -95,5 +96,40 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
     }),
+  );
+});
+
+// Push (the server sends the premium ending notice)
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data?.json() ?? {};
+  } catch {
+    data = {};
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || "STOX", {
+      body: data.body,
+      tag: data.tag,
+      renotify: Boolean(data.tag),
+      icon: "./assets/opengraph/icon-192.png",
+      badge: "./assets/opengraph/icon-192.png",
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  event.waitUntil(
+    (async () => {
+      const windows = await clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+      if (windows.length > 0) await windows[0].focus();
+      else await clients.openWindow(self.registration.scope);
+    })(),
   );
 });
