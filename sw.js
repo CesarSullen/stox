@@ -1,4 +1,4 @@
-const CACHE_NAME = "stox-v4.5.0";
+const CACHE_NAME = "stox-v4.6.0";
 const STATIC_ASSETS = [
   // Page
   "./",
