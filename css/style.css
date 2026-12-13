@@ -1869,6 +1869,26 @@ input[list]::-webkit-calendar-picker-indicator {
 	border-color: var(--warning);
 }
 
+.toast.has-action {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.toast.has-action.toast-visible {
+	pointer-events: auto;
+}
+
+.toast-action {
+	padding: 0.2rem 0.3rem;
+	background: none;
+	border: 0;
+	color: var(--accent);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
 .modal-ui {
 	opacity: 0;
 	pointer-events: none;
