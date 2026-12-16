@@ -342,19 +342,17 @@ img {
 
 .bottom-nav {
 	position: fixed;
-	bottom: 20px;
-	left: 50%;
-	transform: translateX(-50%);
-	height: 80px;
-	width: 90%;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 74px;
 	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 1.5rem 1rem;
-	background: hsla(0, 0%, 0%, 0.5);
-	backdrop-filter: blur(15px);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 50px;
+	justify-content: space-around;
+	align-items: flex-start;
+	background: hsla(0, 0%, 5%, 0.84);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	backdrop-filter: blur(18px) saturate(1.5);
+	border-top: 1px solid hsla(0, 0%, 100%, 0.08);
 	z-index: 1000;
 }
 @media (min-width: 768px) {
@@ -362,12 +360,11 @@ img {
 		position: sticky;
 		top: 0;
 		left: auto;
+		right: auto;
 		bottom: auto;
-		transform: none;
 		width: 220px;
 		min-width: 220px;
 		height: 100vh;
-		border-radius: 0;
 		flex-direction: column;
 		justify-content: flex-start;
 		align-items: flex-start;
@@ -376,6 +373,8 @@ img {
 		border: none;
 		border-right: 1px solid hsla(0, 0%, 100%, 0.06);
 		background: hsla(0, 0%, 5%, 0.95);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 		z-index: 1;
 	}
 }
@@ -386,10 +385,11 @@ img {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: center;
 	gap: 2px;
 	color: var(--text-muted);
 	width: 25%;
+	height: 58px;
 	cursor: pointer;
 }
 @media (min-width: 768px) {
@@ -398,6 +398,7 @@ img {
 		align-items: center;
 		justify-content: flex-start;
 		width: 100%;
+		height: auto;
 		gap: 0.8rem;
 		padding: 0.75rem 1rem;
 		border-radius: 12px;
